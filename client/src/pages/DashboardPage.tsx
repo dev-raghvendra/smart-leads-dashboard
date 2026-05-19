@@ -6,11 +6,13 @@ import { LeadFiltersBar } from '@/components/leads/LeadFilters';
 import { LeadTable } from '@/components/leads/LeadTable';
 import { LeadForm } from '@/components/leads/LeadForm';
 import { Pagination } from '@/components/leads/Pagination';
+import { StatsCards } from '@/components/dashboard/StatsCards';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { Spinner } from '@/components/ui/Spinner';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Alert } from '@/components/ui/Alert';
+import { IconDownload, IconPlus } from '@/components/ui/icons';
 import type { Lead, LeadFilters, PaginationMeta } from '@/types';
 
 export function DashboardPage() {
@@ -117,64 +119,82 @@ export function DashboardPage() {
   };
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold">Leads Dashboard</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">Manage and track your sales leads</p>
+    <main className="page-bg">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Leads Dashboard
+            </h1>
+            <p className="mt-1 text-slate-500 dark:text-slate-400">
+              Manage prospects, filter your pipeline, and export data
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" onClick={handleExport} isLoading={isExporting}>
+              <IconDownload className="h-4 w-4" />
+              Export CSV
+            </Button>
+            <Button onClick={handleCreate}>
+              <IconPlus className="h-4 w-4" />
+              Add Lead
+            </Button>
+          </div>
         </div>
-        <div className="flex gap-2">
-          <Button variant="secondary" onClick={handleExport} isLoading={isExporting}>
-            Export CSV
-          </Button>
-          <Button onClick={handleCreate}>+ Add Lead</Button>
+
+        {!isLoading && meta ? <StatsCards leads={leads} meta={meta} /> : null}
+
+        <div className="card mt-6 p-5">
+          <LeadFiltersBar
+            filters={filters}
+            onChange={setFilters}
+            searchInput={searchInput}
+            onSearchChange={setSearchInput}
+          />
         </div>
-      </div>
 
-      <div className="mb-6 rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
-        <LeadFiltersBar
-          filters={filters}
-          onChange={setFilters}
-          searchInput={searchInput}
-          onSearchChange={setSearchInput}
-        />
-      </div>
+        {error ? (
+          <div className="mt-6">
+            <Alert type="error" message={error} />
+          </div>
+        ) : null}
 
-      <Alert type="error" message={error} />
-
-      {isLoading ? (
-        <div className="flex justify-center py-20">
-          <Spinner />
-        </div>
-      ) : leads.length === 0 ? (
-        <EmptyState
-          title="No leads found"
-          description="Try adjusting your filters or create a new lead."
-          action={<Button onClick={handleCreate}>Create Lead</Button>}
-        />
-      ) : (
-        <>
-          <LeadTable leads={leads} onEdit={handleEdit} onDelete={handleDelete} />
-          {meta ? (
-            <div className="mt-4">
-              <Pagination meta={meta} onPageChange={(page) => setFilters((f) => ({ ...f, page }))} />
+        <div className="mt-6">
+          {isLoading ? (
+            <div className="card flex justify-center py-24">
+              <Spinner className="h-10 w-10" />
             </div>
-          ) : null}
-        </>
-      )}
+          ) : leads.length === 0 ? (
+            <EmptyState
+              title="No leads found"
+              description="Try adjusting your filters or create a new lead to get started."
+              action={<Button onClick={handleCreate}>Create Lead</Button>}
+            />
+          ) : (
+            <div className="space-y-4 animate-fade-in">
+              <LeadTable leads={leads} onEdit={handleEdit} onDelete={handleDelete} />
+              {meta ? (
+                <div className="card px-5 py-4">
+                  <Pagination meta={meta} onPageChange={(page) => setFilters((f) => ({ ...f, page }))} />
+                </div>
+              ) : null}
+            </div>
+          )}
+        </div>
 
-      <Modal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        title={editingLead ? 'Edit Lead' : 'Create Lead'}
-      >
-        <LeadForm
-          initial={editingLead ?? undefined}
-          onSubmit={handleSubmit}
-          onCancel={() => setModalOpen(false)}
-          isLoading={isSubmitting}
-        />
-      </Modal>
+        <Modal
+          isOpen={modalOpen}
+          onClose={() => setModalOpen(false)}
+          title={editingLead ? 'Edit Lead' : 'Create Lead'}
+        >
+          <LeadForm
+            initial={editingLead ?? undefined}
+            onSubmit={handleSubmit}
+            onCancel={() => setModalOpen(false)}
+            isLoading={isSubmitting}
+          />
+        </Modal>
+      </div>
     </main>
   );
 }

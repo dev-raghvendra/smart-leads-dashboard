@@ -1,11 +1,15 @@
-import jwt from 'jsonwebtoken';
+import jwt, { type SignOptions } from 'jsonwebtoken';
 import { JwtPayload } from '../types';
 
 export const generateToken = (payload: JwtPayload): string => {
-  const secret = process.env.JWT_SECRET;
+  const secret = SECRETS.JWT_SECRET;
   if (!secret) {
     throw new Error('JWT_SECRET is not defined');
   }
-  const expiresIn = process.env.JWT_EXPIRES_IN ?? '7d';
-  return jwt.sign(payload, secret, { expiresIn });
+
+  const signOptions: SignOptions = {
+    expiresIn: (SECRETS.JWT_EXPIRES_IN ?? '7d') as SignOptions['expiresIn'],
+  };
+
+  return jwt.sign(payload, secret, signOptions);
 };

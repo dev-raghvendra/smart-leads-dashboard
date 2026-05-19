@@ -11,7 +11,7 @@ export const protect = (req: AuthRequest, _res: Response, next: NextFunction): v
   }
 
   const token = authHeader.split(' ')[1];
-  const secret = process.env.JWT_SECRET;
+  const secret = SECRETS.JWT_SECRET;
   if (!secret) {
     next(new AppError('Server configuration error', 500));
     return;

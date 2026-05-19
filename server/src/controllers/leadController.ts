@@ -96,7 +96,7 @@ export const getLead = asyncHandler(async (req: AuthRequest, res: Response): Pro
     throw new AppError('Lead not found', 404);
   }
 
-  if (req.user!.role === 'sales' && lead.createdBy._id.toString() !== req.user!.userId) {
+  if (req.user!.role === 'sales' && lead.createdBy.toString() !== req.user!.userId) {
     throw new AppError('Forbidden: you can only view your own leads', 403);
   }
 

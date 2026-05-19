@@ -59,7 +59,26 @@ npm run dev
 
 Server runs at `http://localhost:5000`
 
-### 3. Frontend
+### 3. Seed the database (optional)
+
+With MongoDB running:
+
+```bash
+cd server
+npm run seed
+```
+
+This clears existing users/leads and inserts demo data.
+
+| Role  | Email              | Password      |
+|-------|--------------------|---------------|
+| Admin | admin@example.com  | password123   |
+| Sales | rahul@example.com  | password123   |
+| Sales | priya@example.com  | password123   |
+
+22 sample leads are created (split between the two sales users) so pagination and filters can be tested.
+
+### 4. Frontend
 
 ```bash
 cd client
@@ -109,6 +128,7 @@ See [docs/API.md](docs/API.md) for full endpoint reference.
 - `npm run dev` — Development with hot reload
 - `npm run build` — Compile TypeScript
 - `npm start` — Run production build
+- `npm run seed` — Reset DB with demo users and leads
 
 ### Client
 - `npm run dev` — Vite dev server
