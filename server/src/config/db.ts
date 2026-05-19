@@ -1,4 +1,6 @@
 import mongoose from 'mongoose';
+import { SECRETS } from './secrets';
+console.log('Connecting to MongoDB with URI:', SECRETS);
 
 export const connectDB = async (): Promise<void> => {
   const uri = SECRETS.MONGODB_URI;

@@ -1,10 +1,7 @@
-import path from 'path';
-import dotenv from 'dotenv';
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
+import {SECRETS} from '../config/secrets'
 
-dotenv.config({ path: path.resolve(process.cwd(), '.env') });
-dotenv.config({ path: path.resolve(process.cwd(), '../.env') });
 import { User } from '../models/User';
 import { Lead } from '../models/Lead';
 import type { LeadSource, LeadStatus } from '../types';
@@ -54,6 +51,7 @@ async function seed(): Promise<void> {
     throw new Error('MONGODB_URI is not set. Copy .env.example to server/.env or project root .env');
   }
 
+  console.log('Connecting to MongoDB...',SECRETS);
   await mongoose.connect(uri);
   console.log('Connected to MongoDB');
 

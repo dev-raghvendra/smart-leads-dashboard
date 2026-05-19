@@ -4,6 +4,7 @@ import morgan from 'morgan';
 import authRoutes from './routes/authRoutes';
 import leadRoutes from './routes/leadRoutes';
 import { errorHandler, notFound } from './middleware/errorHandler';
+import { SECRETS } from './config/secrets';
 
 const app = express();
 

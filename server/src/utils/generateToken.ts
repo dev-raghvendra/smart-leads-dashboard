@@ -1,5 +1,6 @@
 import jwt, { type SignOptions } from 'jsonwebtoken';
 import { JwtPayload } from '../types';
+import { SECRETS } from '../config/secrets';
 
 export const generateToken = (payload: JwtPayload): string => {
   const secret = SECRETS.JWT_SECRET;

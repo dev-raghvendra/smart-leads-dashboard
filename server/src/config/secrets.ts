@@ -1,4 +1,7 @@
-const SECRETS = {
+import dotenv from 'dotenv';
+dotenv.config();
+
+export const SECRETS = {
     JWT_SECRET: String(process.env.JWT_SECRET) ?? 'default_secret_key',
     JWT_EXPIRES_IN: String((process.env.JWT_EXPIRES_IN)) ?? '7d',
     NODE_ENV: String((process.env.NODE_ENV)) ?? 'development',
